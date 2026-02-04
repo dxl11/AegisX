@@ -1,0 +1,36 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: aegisx-example
+
+# AegisX配置
+aegisx:
+  enabled: true
+  redis:
+    url: redis://localhost:6379
+    timeout: 50
+  mysql:
+    url: jdbc:mysql://localhost:3306/aegisx?useSSL=false&serverTimezone=UTC
+    username: root
+    password: password
+
+# 日志配置
+logging:
+  level:
+    com.aegisx: DEBUG
+    root: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# Actuator配置（用于健康检查和指标）
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+  metrics:
+    export:
+      prometheus:
+        enabled: true

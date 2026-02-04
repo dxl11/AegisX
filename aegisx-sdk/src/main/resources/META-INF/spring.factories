@@ -1,0 +1,2 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+com.aegisx.sdk.config.AegisXAutoConfiguration
